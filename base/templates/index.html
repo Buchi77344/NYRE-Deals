@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
+<title>NyreDeals — NYC Real Estate Investment</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#04040a;
+  --dark:#080c18;
+  --dark2:#0d1120;
+  --dark3:#111828;
+  --silver:#C0C0C0;
+  --silver-light:#E8E8E8;
+  --silver-dark:#9A9A9A;
+  --silver-shine:#F5F5F5;
+  --silver-matte:#A8A8A8;
+  --white:#ffffff;
+  --text-dim:rgba(255,255,255,0.55);
+  --text-mid:rgba(255,255,255,0.75);
+  --ff-display:'Cormorant Garamond',Georgia,serif;
+  --ff-body:'Barlow',system-ui,sans-serif;
+  --ff-condensed:'Barlow Condensed',system-ui,sans-serif;
+  --purple-light:#7c5cbf;
+  --purple-mid:#5a3d9a;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ff-body);background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--silver-dark);border-radius:2px;}
+
+/* ── HERO LOGO ── */
+.hero-logo-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  margin-bottom:24px;
+  opacity:0;
+  transform:translateY(-10px);
+  animation:logoFadeIn .75s .05s ease forwards;
+}
+.hero-logo{
+  width:clamp(130px,18vw,210px);
+  height:auto;
+  object-fit:contain;
+  display:block;
+      position: relative;
+    top: 65px;
+
+  filter:
+    drop-shadow(0 0 20px rgba(255,255,255,0.6))
+    drop-shadow(0 0 45px rgba(192,192,192,0.35))
+    drop-shadow(0 3px 10px rgba(0,0,0,0.75));
+  transition:filter .35s ease,transform .35s ease;
+  -webkit-backface-visibility:hidden;
+}
+.hero-logo:hover{
+  filter:
+    drop-shadow(0 0 32px rgba(255,255,255,0.9))
+    drop-shadow(0 0 70px rgba(192,192,192,0.5))
+    drop-shadow(0 3px 10px rgba(0,0,0,0.75));
+  transform:scale(1.04);
+}
+@keyframes logoFadeIn{to{opacity:1;transform:translateY(0);}}
+@media(max-width:768px){
+  .hero-logo{width:clamp(110px,30vw,165px);   
+   position: relative;
+    top: 36px;
+      
+  }
+  .hero-logo-wrap{margin-bottom:18px;}
+}
+@media(max-width:480px){
+  .hero-logo{width:clamp(95px,36vw,135px);}
+  .hero-logo-wrap{margin-bottom:14px;}
+}
+
+/* ── HERO ── */
+.hero{
+  position:relative;width:100%;min-height:100vh;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 0 96px;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:url('https://res.cloudinary.com/dqwatntee/image/upload/v1774371175/35197E87-F2DD-48C7-B60D-3E20D26C2C68_c67dqt.png?w=1900&q=90&fit=crop&crop=center') center/cover no-repeat;
+  animation:horizontalSway 6s ease-in-out infinite alternate;
+  will-change:transform;
+  filter:contrast(1.1) saturate(0.9) brightness(0.88);
+}
+@keyframes horizontalSway{
+  0%{transform:scale(1.1) translateX(-5%);}
+  100%{transform:scale(1.1) translateX(5%);}
+}
+@media(max-width:768px){
+  .hero-bg{animation:horizontalSwayMobile 3.5s ease-in-out infinite alternate;}
+  @keyframes horizontalSwayMobile{
+    0%{transform:scale(1.15) translateX(-7%);}
+    100%{transform:scale(1.15) translateX(7%);}
+  }
+}
+.hero-dark{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(170deg,rgba(4,4,10,0.78) 0%,rgba(8,8,20,0.52) 40%,rgba(8,8,20,0.48) 60%,rgba(4,4,10,0.82) 100%);
+}
+.hero-purple{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(135deg,rgba(45,27,105,0.38) 0%,rgba(61,36,144,0.22) 35%,rgba(91,58,205,0.15) 70%,rgba(45,27,105,0.34) 100%);
+  mix-blend-mode:normal;
+}
+.hero-vignette{
+  position:absolute;inset:0;z-index:3;
+  background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 30%,rgba(8,4,24,0.82) 100%);
+  pointer-events:none;
+}
+.hero-grain{
+  position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+  mix-blend-mode:overlay;
+}
+.hero-grain{
+  position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+  mix-blend-mode:overlay;
+}
+.hero-content{
+  position:relative;z-index:10;
+  text-align:center;padding:0 24px;
+  max-width:900px;width:100%;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .6s .2s ease forwards;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after{content:'';flex:1;max-width:60px;height:1px;}
+.hero-eyebrow::before{background:linear-gradient(90deg,transparent,var(--silver));}
+.hero-eyebrow::after{background:linear-gradient(90deg,var(--silver),transparent);}
+.hero-eyebrow span{
+  font-family:var(--ff-condensed);font-size:0.72rem;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;color:#ffffff;
+  text-shadow:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+.hero h1{
+  font-family:var(--ff-display);
+  font-size:clamp(2.6rem,6vw,4.8rem);
+  font-weight:600;line-height:1.1;letter-spacing:-0.5px;margin-bottom:16px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp .8s .32s ease forwards;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0.3rem;
+}
+.hero h1 .line1{display:inline-block;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.7);white-space:nowrap;}
+.hero h1 .line2{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--silver-light) 0%,var(--silver) 50%,var(--silver-dark) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 10px rgba(192,192,192,0.3));white-space:nowrap;
+}
+@media(max-width:620px){
+  .hero h1 .line1,.hero h1 .line2{white-space:normal;}
+  .hero h1{flex-direction:column;gap:0;}
+}
+.hero-sub{
+  font-size:clamp(0.88rem,1.5vw,1rem);
+  color:rgba(255,255,255,0.92);max-width:480px;line-height:1.8;
+  font-weight:400;letter-spacing:0.2px;margin-bottom:32px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .8s .48s ease forwards;
+  text-shadow:0 1px 4px rgba(0,0,0,0.4);
+}
+.hero-ctas{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  opacity:0;transform:translateY(14px);
+  animation:fadeUp .8s .62s ease forwards;
+}
+.btn-hero-primary{
+  padding:14px 42px;background:transparent;
+  border:1.5px solid rgba(255,255,255,0.65);color:#fff;
+  font-family:var(--ff-condensed);font-weight:600;font-size:0.85rem;
+  letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:4px;
+  box-shadow:0 0 14px rgba(255,255,255,0.28),0 0 32px rgba(255,255,255,0.13),inset 0 0 10px rgba(255,255,255,0.05);
+  transition:background .3s,border-color .3s,box-shadow .3s,transform .2s;
+  display:inline-block;-webkit-font-smoothing:antialiased;
+}
+.btn-hero-primary:hover{
+  background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,1);
+  box-shadow:0 0 24px rgba(255,255,255,0.6),0 0 55px rgba(255,255,255,0.28),inset 0 0 14px rgba(255,255,255,0.1);
+  transform:translateY(-1px);
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+/* ── BOXES ── */
+.boxes-section{
+  position:relative;
+  padding:41px 44px 44px;overflow:hidden;
+ background: linear-gradient(180deg, #0a0a156e 0%, #0e0e168a 100%);
+}
+.boxes-grid{
+  position:relative;z-index:2;max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.box{
+  background: rgb(13 12 23 / 70%);backdrop-filter:blur(4px);
+  padding:32px 24px 28px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  cursor:pointer;transition:all .3s ease;
+  border:1px solid rgba(192,192,192,0.15);border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.box:hover{transform:translateY(-6px);background:rgba(30,28,48,0.85);border-color:rgba(192,192,192,0.45);box-shadow:0 20px 35px rgba(0,0,0,0.3);}
+.box-icon{width:52px;height:52px;border-radius:50%;border:1px solid rgba(192,192,192,0.5);background:rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.box:hover .box-icon{border-color:var(--silver);background:rgba(192,192,192,0.1);}
+.box-icon svg{width:24px;height:24px;fill:var(--silver);stroke:none;}
+.box-label{font-family:var(--ff-condensed);font-size:0.68rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--silver);}
+.box-title{font-family:var(--ff-display);font-size:1.35rem;font-weight:600;color:#fff;line-height:1.25;}
+.box-desc{font-size:0.8rem;color:rgba(255,255,255,0.65);line-height:1.65;max-width:240px;font-weight:300;}
+.box-cta{margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-family:var(--ff-condensed);font-size:0.72rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);text-decoration:none;transition:all .2s;}
+.box-cta:hover{color:var(--silver);}
+.box-cta svg{width:12px;height:12px;transition:transform .2s;stroke:currentColor;fill:none;}
+.box-cta:hover svg{transform:translateX(4px);}
+@media(max-width:900px){
+  .boxes-grid{grid-template-columns:1fr;gap:20px;max-width:380px;margin:0 auto;}
+  .boxes-section{padding:34px 24px 80px;}
+}
+
+/* ══════════════════════════════════════════
+   ── FOOTER — responsive rewrite ──
+   (only this block changed, nothing else)
+══════════════════════════════════════════ */
+.site-footer{
+  background:linear-gradient(180deg,#080714 0%,#020106 100%);
+  border-top:1px solid rgba(192,192,192,0.15);
+  padding:64px 56px 36px;
+}
+
+/* top divider line above grid */
+.footer-inner{
+  max-width:1200px;
+  margin:0 auto;
+}
+/* Prevent zoom on focus for mobile devices */
+input, 
+select, 
+textarea {
+  font-size: 16px !important;
+}
+
+/* Optional: Prevent zoom entirely on iOS */
+@media screen and (max-width: 768px) {
+  input, 
+  select, 
+  textarea {
+    font-size: 16px !important;
+  }
+}
+/* brand + logo row at the very top */
+.footer-brand-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:10px;
+}
+.footer-logo-img{
+  width:54px;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 0 8px rgba(255,255,255,0.25));
+  flex-shrink:0;
+}
+.logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.logo-name{
+  font-family:var(--ff-condensed);
+  font-size:1.1rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:#fff;
+}
+.logo-sub{font-size:0.42rem;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-top:3px;}
+
+/* main grid */
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px 40px;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+
+.footer-brand{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.footer-brand p{
+  font-size:0.78rem;
+  color:rgba(255,255,255,0.45);
+  line-height:1.75;
+  max-width:340px;
+}
+
+.footer-col h4{
+  font-family:var(--ff-condensed);
+  font-size:0.7rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--silver);
+  margin-bottom:18px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(192,192,192,0.12);
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.footer-col ul li a{
+  font-size:0.8rem;
+  color:rgba(255,255,255,0.5);
+  text-decoration:none;
+  transition:color .2s, padding-left .2s;
+  display:inline-block;
+}
+.footer-col ul li a:hover{color:var(--silver);padding-left:4px;}
+
+/* bottom bar */
+.footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-top:28px;
+  font-size:0.7rem;
+  color:rgba(255,255,255,0.28);
+}
+.footer-bottom-links{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.footer-bottom-links a{
+  font-size:0.7rem;
+  color:rgba(255,255,255,0.28);
+  text-decoration:none;
+  transition:color .2s;
+}
+.footer-bottom-links a:hover{color:var(--silver);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr 1fr;gap:36px 32px;}
+  .footer-brand{grid-column:1/-1;}
+  .footer-brand p{max-width:100%;}
+}
+@media(max-width:680px){
+  .site-footer{padding:48px 24px 28px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px 24px;}
+  .footer-brand{grid-column:1/-1;}
+}
+@media(max-width:420px){
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-brand{grid-column:auto;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px;}
+}
+/* ══════════════════════════════════════════ */
+
+/* ── SCROLL TOP ── */
+.scroll-top{position:fixed;bottom:30px;right:30px;width:48px;height:48px;background:linear-gradient(135deg,var(--silver),var(--silver-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transition:all .3s ease;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,0.3);border:none;}
+.scroll-top.show{opacity:1;visibility:visible;}
+.scroll-top:hover{transform:translateY(-3px);background:linear-gradient(135deg,var(--silver-shine),var(--silver));box-shadow:0 6px 20px rgba(192,192,192,0.4);}
+.scroll-top svg{width:22px;height:22px;stroke:#0a0a15;stroke-width:2;fill:none;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── MODALS ── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;overflow-y:auto;}
+.modal-overlay.open{display:flex;}
+.modal-overlay.open .modal{animation:modalPopIn .25s ease forwards;}
+@keyframes modalPopIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.modal{background:var(--dark3);border:1px solid rgba(192,192,192,0.25);border-radius:6px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;position:relative;scrollbar-width:thin;scrollbar-color:var(--silver) transparent;}
+.modal::-webkit-scrollbar{width:3px;}
+.modal::-webkit-scrollbar-thumb{background:var(--silver);border-radius:2px;}
+.faq-modal .modal{max-width:680px;}
+.modal-close{position:absolute;top:18px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(45,27,105,0.7);backdrop-filter:blur(4px);border:1px solid rgba(192,192,192,0.4);color:white;font-size:1.3rem;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .1s;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.modal-close:hover{background:var(--silver);border-color:var(--silver-light);transform:scale(1.02);color:#0a0a12;}
+.modal-head{padding:40px 44px 28px;border-bottom:1px solid rgba(192,192,192,0.12);}
+@media(max-width:560px){.modal-head{padding:32px 24px 20px;padding-right:56px;}}
+.modal-tag{display:inline-block;font-family:var(--ff-condensed);font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:8px;}
+.modal-title{font-family:var(--ff-display);font-size:clamp(1.6rem,4vw,1.9rem);font-weight:600;color:#fff;line-height:1.2;margin-bottom:6px;}
+.modal-subtitle{font-size:0.84rem;color:rgba(255,255,255,0.52);line-height:1.6;max-width:460px;}
+.modal-body{padding:32px 44px 40px;}
+@media(max-width:560px){.modal-body{padding:24px 24px 32px;}}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:480px){.form-row{grid-template-columns:1fr;}}
+.form-group{margin-bottom:20px;}
+.form-label{display:block;font-family:var(--ff-condensed);font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:7px;}
+.form-input,.form-select,.form-textarea{width:100%;padding:13px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(192,192,192,0.2);border-radius:3px;color:#fff;font-family:var(--ff-body);font-size:0.9rem;transition:border-color .2s,background .2s;outline:none;
+    display:block;font-family:var(--ff-condensed);font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform
+}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,0.22);
+    display:block;font-family:var(--ff-condensed);font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--silver);background:rgba(192,192,192,0.08);}
+.form-select{cursor:pointer;
+    display:block;font-family:var(--ff-condensed);font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform
+}
+.form-select option{background:#111828;color:#fff;}
+.form-textarea{resize:vertical;min-height:100px;}
+.btn-submit{width:100%;padding:15px;background:linear-gradient(135deg,var(--silver-light),var(--silver-dark));border:none;border-radius:3px;color:#0a0a12;font-family:var(--ff-condensed);font-weight:700;font-size:0.88rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 24px rgba(192,192,192,0.2);transition:box-shadow .2s,transform .2s;margin-top:8px;}
+.btn-submit:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(192,192,192,0.35);}
+.form-note{font-size:0.76rem;color:rgba(255,255,255,0.3);line-height:1.6;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);}
+.form-success{display:none;text-align:center;padding:20px 0;}
+.form-success.show{display:block;}
+.success-icon{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:rgba(192,192,192,0.1);border:2px solid var(--silver);display:flex;align-items:center;justify-content:center;}
+.success-icon svg{width:22px;height:22px;stroke:var(--silver);fill:none;stroke-width:2.5;}
+.form-success h3{font-family:var(--ff-display);font-size:1.6rem;font-weight:600;color:#fff;margin-bottom:8px;}
+.form-success p{font-size:0.88rem;color:rgba(255,255,255,0.52);line-height:1.7;}
+.faq-list{display:flex;flex-direction:column;gap:0;}
+.faq-item{border-bottom:1px solid rgba(192,192,192,0.12);}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{width:100%;background:transparent;border:none;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;text-align:left;color:#fff;font-family:var(--ff-body);font-size:0.92rem;font-weight:500;transition:color .2s;}
+.faq-q:hover{color:var(--silver);}
+.faq-q svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .3s;}
+.faq-item.open .faq-q svg{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.75;transition:max-height .35s ease,padding .35s ease;}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:18px;}
+.faq-actions{margin-top:28px;padding-top:20px;border-top:1px solid rgba(192,192,192,0.12);display:flex;gap:12px;flex-wrap:wrap;}
+.btn-submit-secondary{flex:1;min-width:140px;padding:13px 20px;background:linear-gradient(135deg,#5b3acd,#3d2490);border:none;border-radius:3px;color:#fff;font-family:var(--ff-condensed);font-size:0.85rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .25s;}
+.btn-submit-secondary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(91,58,205,0.4);}
+.btn-submit.flex-1{flex:1;min-width:140px;margin-top:0;}
+.contact-info{display:flex;flex-direction:column;gap:16px;margin-top:8px;}
+.contact-row{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(192,192,192,0.12);border-radius:12px;transition:border-color .2s;}
+.contact-row:hover{border-color:var(--silver);}
+.contact-icon{width:38px;height:38px;border-radius:50%;background:rgba(192,192,192,0.08);border:1px solid rgba(192,192,192,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-icon svg{width:16px;height:16px;stroke:var(--silver);fill:none;stroke-width:2;}
+.contact-info-text span{display:block;font-family:var(--ff-condensed);font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.32);margin-bottom:2px;}
+.contact-info-text a{font-size:0.875rem;color:rgba(255,255,255,0.78);text-decoration:none;transition:color .2s;}
+.contact-info-text a:hover{color:var(--silver);}
+@media(max-width:640px){
+  .modal-overlay{padding:0;align-items:flex-end;}
+  .modal{border-radius:16px 16px 0 0;max-height:85vh;border-bottom:none;}
+  .modal-title{font-size:1.4rem;}
+  .form-row{grid-template-columns:1fr;}
+  .modal-close{top:16px;right:16px;width:40px;height:40px;background:rgba(0,0,0,0.6);font-size:1.4rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dark"></div>
+  <div class="hero-purple"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-content">
+
+    <!-- LOGO — centered, directly above eyebrow -->
+    <div class="hero-logo-wrap">
+      <img
+        src="https://res.cloudinary.com/dqwatntee/image/upload/v1774477653/ChatGPT_Image_Mar_25__2026__10_23_16_PM-removebg-preview_x7s1sy.png"
+        alt="NyreDeals Logo"
+        class="hero-logo"
+      />
+    </div>
+
+    <div class="hero-eyebrow"><span>New York Real Estate Deals</span></div>
+
+    <h1>
+      <span class="line1">Exclusive Property</span>
+      <span class="line2">Investment Access</span>
+    </h1>
+
+    <p class="hero-sub">
+      Income producing assets, off market deals<br>
+      &amp; repositioning plays for serious buyers.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#" class="btn-hero-primary" onclick="openModal('request'); return false;">Request Access</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOXES -->
+<section class="boxes-section" id="boxes">
+  <div class="boxes-grid">
+
+    <div class="box reveal" onclick="openModal('buyModal')">
+      <div class="box-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+      </div>
+      <div class="box-label">Acquire</div>
+      <div class="box-title">Buy Property</div>
+      <p class="box-desc">Real opportunities for buyers focused on timing, fundamentals, and execution.</p>
+      <a class="box-cta" onclick="openModal('buyModal'); return false;" href="#">Submit Profile<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor"/></svg></a>
+    </div>
+
+    <div class="box reveal" onclick="openModal('faqModal')">
+      <div class="box-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5C9.5 8.12 10.62 7 12 7s2.5 1.12 2.5 2.5c0 2-2.5 2.5-2.5 4"/><circle cx="12" cy="17.5" r="0.5" fill="var(--silver)"/></svg>
+      </div>
+      <div class="box-label">Learn More</div>
+      <div class="box-title">FAQ</div>
+      <p class="box-desc">Understand how we select opportunities, who qualifies, and what to expect.</p>
+      <a class="box-cta" onclick="openModal('faqModal'); return false;" href="#">Read FAQ<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor"/></svg></a>
+    </div>
+
+    <div class="box reveal" onclick="openModal('sellModal')">
+      <div class="box-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="box-label">Divest</div>
+      <div class="box-title">Sell Property</div>
+      <p class="box-desc">Position your asset in front of a vetted network of active buyers. No unnecessary exposure. No agent required.</p>
+      <a class="box-cta" onclick="openModal('sellModal'); return false;" href="#">Feature Property<svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor"/></svg></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER — restructured HTML to support new responsive layout -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img
+            src="https://res.cloudinary.com/dqwatntee/image/upload/v1774477653/ChatGPT_Image_Mar_25__2026__10_23_16_PM-removebg-preview_x7s1sy.png"
+            alt="NyreDeals Logo"
+            class="footer-logo-img"
+          />
+          <div class="logo-text">
+            <span class="logo-name">New York Real Estate Deals</span>
+          </div>
+        </div>
+        <p>New York Real Estate Deals connects serious buyers and investors to opportunities across New York City. We focus on properties with real fundamentals—strong locations, consistent income, and clear upside—delivered with discretion and precision. Built for those who value timing, strategy, and execution, our approach cuts through the noise to surface deals that make sense now and over the long term.
+</p>
+      </div>
+
+      <!-- Company -->
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('faqModal');return false;">FAQs</a></li>
+          <li><a href="#" onclick="openModal('contactModal');return false;">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Shortlet</a></li>
+          <li><a href="#" onclick="openModal('buyModal');return false;">Buy a Property</a></li>
+          <li><a href="#" onclick="openModal('sellModal');return false;">Sell a Property</a></li>
+          <li><a href="#">Schedule Inspection</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Market Insights</a></li>
+          <li><a href="#">Financing Options</a></li>
+          <li><a href="#">Newsletter</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 NYRE Deals. All rights reserved. | NYRE Deals</p>
+      <div class="footer-bottom-links">
+        <a href="#" onclick="openModal('privacyModal');return false;">PrivacyPolicy</a>
+        <a href="#" onclick="openModal('termsModal');return false;">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- MODAL: BUY -->
+<div class="modal-overlay" id="buyModal" onclick="closeOnOverlay(event,'buyModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('buyModal')">&#x2715;</button>
+    <div class="modal-head">
+      <span class="modal-tag">Buyer Inquiry</span>
+      <div class="modal-title">BUYER PROFILE</div>
+      <p class="modal-subtitle">Share your acquisition criteria. Opportunities are matched and shared selectively.</p>
+    </div>
+    <div class="modal-body">
+      <div id="buyForm">
+        <!-- Row 1: First Name + Last Name -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="James"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Mercer"/>
+          </div>
+        </div>
+        
+        <!-- Email Address -->
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="james@example.com"/>
+        </div>
+        
+        <!-- Phone (Optional) -->
+        <div class="form-group">
+          <label class="form-label">Phone (Optional)</label>
+          <input class="form-input" type="tel" placeholder="+1 (212) 000-0000"/>
+        </div>
+        
+        <!-- Row 2: Investment Budget + Purchase Method -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Investment Budget</label>
+            <select class="form-select">
+              <option value="">Select range</option>
+              <option>Under $500K</option>
+              <option>$500K &ndash; $1M</option>
+              <option>$1M &ndash; $3M</option>
+              <option>$3M &ndash; $10M</option>
+              <option>$10M+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Purchase Method</label>
+            <select class="form-select">
+              <option value="">Select</option>
+              <option>Cash</option>
+              <option>Financing &mdash; Pre-approved</option>
+              <option>Financing &mdash; In process</option>
+              <option>TBD / Flexible</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Row 3: What type of purchase? + How do you plan to purchase? -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">What type of purchase are you making?</label>
+            <select class="form-select">
+              <option value="">Select type</option>
+              <option>Investment</option>
+              <option>Primary residence</option>
+              <option>Second home</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">How do you plan to purchase?</label>
+            <select class="form-select">
+              <option value="">Select option</option>
+              <option>All cash</option>
+              <option>Financing</option>
+              <option>Exploring options</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Row 4: Pre-approved/Proof of funds + Timeline -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Are you pre-approved or have proof of funds?</label>
+            <select class="form-select">
+              <option value="">Select option</option>
+              <option>Yes</option>
+              <option>In progress</option>
+              <option>Not yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">What is your timeline to purchase?</label>
+            <select class="form-select">
+              <option value="">Select timeline</option>
+              <option>Immediately</option>
+              <option>1–3 months</option>
+              <option>3–6 months</option>
+              <option>6+ months</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Row 5: Prioritizing + Preferred areas -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">What are you prioritizing?</label>
+            <select class="form-select">
+              <option value="">Select priority</option>
+              <option>Cash flow</option>
+              <option>Appreciation</option>
+              <option>Value-add</option>
+              <option>Long-term hold</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred areas or neighborhoods?</label>
+            <input class="form-input" type="text" placeholder="E.g. Williamsburg, Upper East Side, Downtown Brooklyn"/>
+          </div>
+        </div>
+        
+        <!-- Row 6: Property types open to + Purchased investment before -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">What property types are you open to?</label>
+            <select class="form-select">
+              <option value="">Select types</option>
+              <option>Multifamily</option>
+              <option>Mixed-use</option>
+              <option>Condo / Co-op</option>
+              <option>Commercial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Have you purchased investment property before?</label>
+            <select class="form-select">
+              <option value="">Select option</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Property Type / Goals (Original textarea) -->
+        <div class="form-group">
+          <label class="form-label">Property Type / Goals</label>
+          <textarea class="form-textarea" placeholder="E.g. multifamily income property in Brooklyn or Manhattan, 6-12 unit, value-add welcome..."></textarea>
+        </div>
+        
+        <!-- Anything else we should know? -->
+        <div class="form-group">
+          <label class="form-label">Anything else we should know?</label>
+          <textarea class="form-textarea" placeholder="Additional details, specific goals, or any questions..."></textarea>
+        </div>
+        
+        <button class="btn-submit" onclick="submitBuyerForm()">Submit Buyer Profile</button>
+        <p class="form-note">Your information is kept private and shared only with our team. Opportunities are distributed to qualified buyers only. Being financially prepared is required to receive deals.</p>
+      </div>
+      <div class="form-success" id="buySuccess">
+        <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h3>Request Received</h3>
+        <p>We'll review your profile and be in touch when a suitable opportunity becomes available.</p>
+      </div>
+    </div>
+  </div>
+</div>
+ <!--request acess-->
+<div class="modal-overlay" id="request" onclick="closeOnOverlay(event,'request')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('request')">&#x2715;</button>
+    <div class="modal-head">
+      <div class="modal-title">Request Deal Access</div>
+      <p class="modal-subtitle">Access to desired property is granted upon request. Submit your details to proceed.</p>
+    </div>
+    <div class="modal-body">
+      <div id="requestForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="James"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Mercer"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="james@example.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone (Optional)</label>
+          <input class="form-input" type="tel" placeholder="+1 (212) 000-0000"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Desired Property Location (Address)</label>
+          <input class="form-input" type="text" placeholder="E.g. 123 Main St, Manhattan, NY 10001"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Purchase Method</label>
+            <select class="form-select">
+              <option value="">Select</option>
+              <option>Cash</option>
+              <option>Financing &mdash; Pre-approved</option>
+              <option>Financing &mdash; In process</option>
+              <option>TBD / Flexible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Are you pre-approved or have proof of funds?</label>
+            <select class="form-select">
+              <option value="">Select</option>
+              <option>Yes, I have pre-approval</option>
+              <option>Yes, I have proof of funds</option>
+              <option>In process</option>
+              <option>No, not yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Property Type / Goals</label>
+          <textarea class="form-textarea" placeholder="E.g. multifamily income property in Brooklyn or Manhattan, 6-12 unit, value-add welcome..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitRequestForm()">Submit Request</button>
+        <p class="form-note">Your information is kept private and shared only with our team. Opportunities are distributed to qualified buyers only. Being financially prepared is required to receive deals.</p>
+      </div>
+      <div class="form-success" id="requestSuccess">
+        <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h3>Request Received</h3>
+        <p>We'll review your profile and be in touch when a suitable opportunity becomes available.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SELL -->
+<div class="modal-overlay" id="sellModal" onclick="closeOnOverlay(event,'sellModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('sellModal')">&#x2715;</button>
+    <div class="modal-head">
+      <span class="modal-tag">Seller Inquiry</span>
+      <div class="modal-title">POSITION PROPERTY</div>
+      <p class="modal-subtitle">Position your asset in front of a vetted network of qualified buyers—quietly, without open-market exposure.</p>
+    </div>
+  <div class="modal-body">
+      <div id="sellForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="First name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Last name"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="email@example.com"/>
+        </div>
+       
+        <div class="form-group">
+          <label class="form-label">Property Address / Borough</label>
+          <input class="form-input" type="text" placeholder="E.g. 123 West 42nd St, Manhattan"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Property Type</label>
+            <select class="form-select">
+              <option value="">Select type</option>
+              <option>Multifamily (2&ndash;4 units)</option>
+              <option>Multifamily (5+ units)</option>
+              <option>Mixed-Use</option>
+              <option>Commercial</option>
+              <option>Condo / Co-op</option>
+              <option>Development Site</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Asking Price (Approx.)</label>
+            <input class="form-input" type="text" placeholder="E.g. $2,400,000"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Property Details &amp; Notes</label>
+          <textarea class="form-textarea" placeholder="Current income, occupancy, condition, reason for selling, timeline..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitSellForm()">POSITION PROPERTY</button>
+        <p class="form-note">Properties with strong fundamentals &mdash; income potential, location, or clear upside &mdash; are best suited for our buyer network.</p>
+      </div>
+      <div class="form-success" id="sellSuccess">
+        <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h3>Property Submitted</h3>
+        <p>We've received your listing details. Our team will review and reach out to discuss fit.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FAQ -->
+<div class="modal-overlay faq-modal" id="faqModal" onclick="closeOnOverlay(event,'faqModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('faqModal')">&#x2715;</button>
+    <div class="modal-head">
+      <span class="modal-tag">Insights &amp; Details</span>
+      <div class="modal-title">FAQ</div>
+      <p class="modal-subtitle">Everything you need to know before reaching out.</p>
+    </div>
+    <div class="modal-body">
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What happens after you join?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">You'll receive NYC real estate investment opportunities that align with what you're actually looking for &mdash; based on your goals, timing, and fit, with a focus on real income potential.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Who are these deals best suited for?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Buyers who are serious about acquiring property &mdash; whether for income, long-term appreciation, or repositioning. Many of these opportunities are suited for investors who can move decisively when the deal presents itself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Are these properties already generating income?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Some assets come with in-place cash flow and established rent rolls, while others offer clear upside through repositioning and income growth.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What makes these deals different from what I see online?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Some of the best opportunities &mdash; often 30&ndash;50% &mdash; never reach the open market. Owners often choose to sell quietly to limit exposure, avoid bidding pressure, and maintain privacy.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Do I need to be financially prepared before reaching out?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Yes. Whether financing or paying cash, being prepared allows you to act quickly when the right opportunity presents itself.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Will I receive every deal available?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">No. Opportunities are shared selectively to maintain quality and ensure relevance for serious buyers.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Can I feature my property on this platform to sell?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Yes. If you have a property to sell, we can showcase it to a targeted audience of buyers actively looking for opportunities.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">What types of properties are a good fit to feature?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Properties with strong fundamentals &mdash; income potential, location, or clear upside &mdash; tend to perform best. We focus on opportunities that resonate with serious buyers.</div>
+        </div>
+      </div>
+      <div class="faq-actions">
+        <button class="btn-submit flex-1" onclick="closeModal('faqModal');openModal('buyModal')">Request Deal Access</button>
+        <button class="btn-submit" onclick="closeModal('faqModal');openModal('sellModal')">Submit Buyer Profile</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CONTACT -->
+<!--<div class="modal-overlay" id="contactModal" onclick="closeOnOverlay(event,'contactModal')">-->
+<!--  <div class="modal">-->
+<!--    <button class="modal-close" onclick="closeModal('contactModal')">&#x2715;</button>-->
+<!--    <div class="modal-head">-->
+<!--      <span class="modal-tag">Get In Touch</span>-->
+<!--      <div class="modal-title">Contact Us</div>-->
+<!--      <p class="modal-subtitle">Reach out directly &mdash; we're happy to answer any questions.</p>-->
+<!--    </div>-->
+<!--    <div class="modal-body">-->
+<!--      <div class="contact-info">-->
+<!--        <div class="contact-row">-->
+<!--          <div class="contact-icon">-->
+<!--            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>-->
+<!--          </div>-->
+<!--          <div class="contact-info-text">-->
+<!--            <span>Email</span>-->
+<!--            <a href="mailto:hello@nyredeals.com">hello@nyredeals.com</a>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div class="contact-row">-->
+<!--          <div class="contact-icon">-->
+<!--            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.04 1.18 2 2 0 012 .04h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>-->
+<!--          </div>-->
+<!--          <div class="contact-info-text">-->
+<!--            <span>Phone</span>-->
+<!--            <a href="tel:+12125558900">(212) 555-8900</a>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div class="contact-row">-->
+<!--          <div class="contact-icon">-->
+<!--            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>-->
+<!--          </div>-->
+<!--          <div class="contact-info-text">-->
+<!--            <span>Location</span>-->
+<!--            <a href="#">New York City, NY</a>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+<!-- MODAL: PRIVACY POLICY -->
+<div class="modal-overlay" id="privacyModal" onclick="closeOnOverlay(event,'privacyModal')">
+  <div class="modal" style="max-width:680px;">
+    <button class="modal-close" onclick="closeModal('privacyModal')">&#x2715;</button>
+    <div class="modal-head">
+      <span class="modal-tag">Legal</span>
+      <div class="modal-title">Privacy Policy</div>
+      <p class="modal-subtitle">Effective Date: 3.26.26</p>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:22px;">
+
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">
+          New York Real Estate Deals ("we," "our," or "us") respects your privacy and is committed to protecting your information.
+        </p>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Information We Collect</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:8px;">We may collect the following information when you use our website:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Name, email address, and phone number</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Property preferences or investment criteria</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Information submitted through forms (buy, sell, request access)</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Website usage data (via cookies or analytics tools)</li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">How We Use Your Information</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:8px;">Your information is used to:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Provide access to property opportunities</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Communicate with you about listings, updates, or inquiries</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Match you with relevant deals based on your interests</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Improve our website and services</li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Sharing of Information</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:8px;">We do not sell your personal information. We may share your information only when necessary:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> With property owners or partners to facilitate a deal</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> With service providers (e.g., email platforms) to operate our business</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> When required by law</li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Data Security</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">We take reasonable measures to protect your information. However, no online system is completely secure.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Your Choices</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:8px;">You can:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Opt out of communications at any time</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Request that your information be updated or removed</li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Cookies</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">Our website may use cookies to improve user experience and track performance.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Third-Party Links</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">Our site may contain links to third-party websites. We are not responsible for their privacy practices.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Contact Us</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">If you have any questions about this policy, contact: <a href="mailto:contact@nyredeals.com" style="color:var(--silver);text-decoration:none;">contact@nyredeals.com</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TERMS OF USE -->
+<div class="modal-overlay" id="termsModal" onclick="closeOnOverlay(event,'termsModal')">
+  <div class="modal" style="max-width:680px;">
+    <button class="modal-close" onclick="closeModal('termsModal')">&#x2715;</button>
+    <div class="modal-head">
+      <span class="modal-tag">Legal</span>
+      <div class="modal-title">Terms of Use</div>
+      <p class="modal-subtitle">Effective Date: 3.26.26</p>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:22px;">
+
+        <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">
+          By accessing or using New York Real Estate Deals ("we," "our," or "us"), you agree to the following terms.
+        </p>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Use of Website</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">This website is intended for individuals seeking real estate opportunities in New York State. You agree to use this site only for lawful purposes and in a manner consistent with its intended use.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">No Guarantee of Availability or Accuracy</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">Property information, pricing, and availability may change at any time without notice. We do not guarantee that all opportunities shown or referenced will be available, accurate, or complete.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">No Financial or Investment Advice</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">The information provided on this website is for general informational purposes only and should not be considered financial, legal, or investment advice. You are responsible for conducting your own due diligence.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Confidentiality &amp; Access</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">Certain opportunities may be shared privately or upon request. By submitting your information, you agree to use any materials or details provided for personal evaluation purposes only and not for redistribution.</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;margin-top:8px;">Access to certain opportunities is selectively granted. Submission does not guarantee access.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">No Agency Relationship</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">Use of this website does not create an agency, brokerage, or advisory relationship unless formally agreed to in writing.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Limitation of Liability</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:8px;">We are not liable for any direct or indirect loss resulting from:</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Use of this website</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Reliance on property information</li>
+            <li style="font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;padding-left:16px;position:relative;"><span style="position:absolute;left:0;color:var(--silver);">—</span> Transactions entered into based on information from this platform</li>
+          </ul>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Intellectual Property</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">All content on this website — including text, branding, and materials — is owned by New York Real Estate Deals and may not be copied, distributed, or used without permission.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Third-Party Links</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">This website may contain links to third-party websites. We are not responsible for their content or practices.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Changes to Terms</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">We may update these Terms at any time. Continued use of the site means you accept any updates.</p>
+        </div>
+
+        <div>
+          <p style="font-family:var(--ff-condensed);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(192,192,192,0.12);">Contact</p>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.8;">For questions regarding these Terms: <a href="mailto:contact@nyredeals.com" style="color:var(--silver);text-decoration:none;">contact@nyredeals.com</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── MODAL CONTROLS ──────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if (!document.querySelector('.modal-overlay.open')) {
+    document.body.style.overflow = '';
+  }
+}
+function closeOnOverlay(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
+      m.classList.remove('open');
+    });
+    document.body.style.overflow = '';
+  }
+});
+
+// ── FAQ ──────────────────────────────────────────────────────────
+function toggleFaq(btn) {
+  var item = btn.closest('.faq-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── SCROLL ───────────────────────────────────────────────────────
+var revealEls = document.querySelectorAll('.reveal');
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(function (el) { io.observe(el); });
+
+var scrollBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', function () {
+  scrollBtn.classList.toggle('show', window.scrollY > 300);
+});
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+// ── FORM HELPERS ─────────────────────────────────────────────────
+function setSubmitting(btn, loading) {
+  if (loading) {
+    btn.disabled = true;
+    btn.dataset.original = btn.textContent;
+    btn.textContent = 'Sending…';
+    btn.style.opacity = '0.7';
+  } else {
+    btn.disabled = false;
+    btn.textContent = btn.dataset.original || btn.textContent;
+    btn.style.opacity = '';
+  }
+}
+
+function showFieldError(input, msg) {
+  clearFieldError(input);
+  input.style.borderColor = '#e05555';
+  var err = document.createElement('span');
+  err.className = '__field-error';
+  err.style.cssText = 'display:block;font-size:0.72rem;color:#e05555;margin-top:4px;letter-spacing:0.3px;';
+  err.textContent = msg;
+  input.parentNode.appendChild(err);
+}
+
+function clearFieldError(input) {
+  input.style.borderColor = '';
+  var existing = input.parentNode.querySelector('.__field-error');
+  if (existing) existing.remove();
+}
+
+function clearAllErrors(formEl) {
+  formEl.querySelectorAll('.__field-error').forEach(function (e) { e.remove(); });
+  formEl.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(function (i) {
+    i.style.borderColor = '';
+  });
+}
+
+function validateEmail(val) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+}
+
+function collectFormData(formEl) {
+  var data = {};
+  formEl.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(function (el) {
+    var key = el.name || el.closest('.form-group')
+      ?.querySelector('.form-label')?.textContent.trim()
+      .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    if (key) data[key] = el.value.trim();
+  });
+  return data;
+}
+
+function showSuccess(formEl, successEl) {
+  formEl.style.display = 'none';
+  successEl.classList.add('show');
+}
+
+function showGenericError(btn, msg) {
+  var existing = btn.parentNode.querySelector('.__submit-error');
+  if (existing) existing.remove();
+  var err = document.createElement('p');
+  err.className = '__submit-error';
+  err.style.cssText = 'font-size:0.8rem;color:#e05555;margin-top:12px;text-align:center;';
+  err.textContent = msg || 'Something went wrong. Please try again.';
+  btn.insertAdjacentElement('afterend', err);
+}
+
+// ── BUYER PROFILE FORM ───────────────────────────────────────────
+async function submitBuyerForm() {
+  var formEl = document.getElementById('buyForm');
+  var btn = formEl.querySelector('.btn-submit');
+  var successEl = document.getElementById('buySuccess');
+  clearAllErrors(formEl);
+
+  var firstName = formEl.querySelector('input[placeholder="James"]');
+  var lastName  = formEl.querySelector('input[placeholder="Mercer"]');
+  var email     = formEl.querySelector('input[type="email"]');
+  var selects   = formEl.querySelectorAll('.form-select');
+  var budget    = selects[0];
+  var purchase  = selects[1];
+
+  var valid = true;
+
+  if (!firstName.value.trim()) { showFieldError(firstName, 'First name is required.'); valid = false; }
+  if (!lastName.value.trim())  { showFieldError(lastName,  'Last name is required.');  valid = false; }
+  if (!email.value.trim())     { showFieldError(email, 'Email address is required.');  valid = false; }
+  else if (!validateEmail(email.value)) { showFieldError(email, 'Please enter a valid email.'); valid = false; }
+  if (!budget.value)           { showFieldError(budget,  'Please select a budget range.'); valid = false; }
+  if (!purchase.value)         { showFieldError(purchase, 'Please select a purchase method.'); valid = false; }
+
+  if (!valid) return;
+
+  var payload = {
+    first_name:            firstName.value.trim(),
+    last_name:             lastName.value.trim(),
+    email:                 email.value.trim(),
+    phone:                 formEl.querySelector('input[type="tel"]')?.value.trim() || '',
+    investment_budget:     selects[0]?.value || '',
+    purchase_method:       selects[1]?.value || '',
+    purchase_type:         selects[2]?.value || '',
+    purchase_plan:         selects[3]?.value || '',
+    pre_approved:          selects[4]?.value || '',
+    timeline:              selects[5]?.value || '',
+    prioritizing:          selects[6]?.value || '',
+    preferred_areas:       formEl.querySelectorAll('.form-input')[3]?.value.trim() || '',
+    property_types:        selects[7]?.value || '',
+    prior_investment:      selects[8]?.value || '',
+    property_goals:        formEl.querySelectorAll('.form-textarea')[0]?.value.trim() || '',
+    additional_notes:      formEl.querySelectorAll('.form-textarea')[1]?.value.trim() || '',
+  };
+
+  setSubmitting(btn, true);
+  try {
+    var res = await fetch('/api/buyer-inquiry/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      showSuccess(formEl, successEl);
+    } else {
+      var data = await res.json().catch(function () { return {}; });
+      showGenericError(btn, data.message || 'Submission failed. Please try again.');
+    }
+  } catch (err) {
+    showGenericError(btn, 'Network error. Please check your connection.');
+  } finally {
+    setSubmitting(btn, false);
+  }
+}
+
+// ── REQUEST ACCESS FORM ──────────────────────────────────────────
+async function submitRequestForm() {
+  var formEl = document.getElementById('requestForm');
+  var btn = formEl.querySelector('.btn-submit');
+  var successEl = document.getElementById('requestSuccess');
+  clearAllErrors(formEl);
+
+  var firstName = formEl.querySelector('input[placeholder="James"]');
+  var lastName  = formEl.querySelector('input[placeholder="Mercer"]');
+  var email     = formEl.querySelector('input[type="email"]');
+  var location  = formEl.querySelector('input[placeholder*="123 Main"]');
+  var selects   = formEl.querySelectorAll('.form-select');
+
+  var valid = true;
+  if (!firstName.value.trim()) { showFieldError(firstName, 'First name is required.'); valid = false; }
+  if (!lastName.value.trim())  { showFieldError(lastName,  'Last name is required.');  valid = false; }
+  if (!email.value.trim())     { showFieldError(email, 'Email address is required.');  valid = false; }
+  else if (!validateEmail(email.value)) { showFieldError(email, 'Please enter a valid email.'); valid = false; }
+  if (!location.value.trim())  { showFieldError(location, 'Property location is required.'); valid = false; }
+
+  if (!valid) return;
+
+  var payload = {
+    first_name:       firstName.value.trim(),
+    last_name:        lastName.value.trim(),
+    email:            email.value.trim(),
+    phone:            formEl.querySelector('input[type="tel"]')?.value.trim() || '',
+    property_location: location.value.trim(),
+    purchase_method:  selects[0]?.value || '',
+    pre_approved:     selects[1]?.value || '',
+    property_goals:   formEl.querySelector('.form-textarea')?.value.trim() || '',
+  };
+
+  setSubmitting(btn, true);
+  try {
+    var res = await fetch('/api/request-access/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      showSuccess(formEl, successEl);
+    } else {
+      var data = await res.json().catch(function () { return {}; });
+      showGenericError(btn, data.message || 'Submission failed. Please try again.');
+    }
+  } catch (err) {
+    showGenericError(btn, 'Network error. Please check your connection.');
+  } finally {
+    setSubmitting(btn, false);
+  }
+}
+
+// ── SELL / POSITION PROPERTY FORM ───────────────────────────────
+async function submitSellForm() {
+  var formEl = document.getElementById('sellForm');
+  var btn = formEl.querySelector('.btn-submit');
+  var successEl = document.getElementById('sellSuccess');
+  clearAllErrors(formEl);
+
+  var firstName = formEl.querySelector('input[placeholder="First name"]');
+  var lastName  = formEl.querySelector('input[placeholder="Last name"]');
+  var email     = formEl.querySelector('input[type="email"]');
+  var address   = formEl.querySelector('input[placeholder*="42nd"]');
+  var price     = formEl.querySelector('input[placeholder*="2,400"]');
+  var propType  = formEl.querySelector('.form-select');
+
+  var valid = true;
+  if (!firstName.value.trim()) { showFieldError(firstName, 'First name is required.'); valid = false; }
+  if (!lastName.value.trim())  { showFieldError(lastName,  'Last name is required.');  valid = false; }
+  if (!email.value.trim())     { showFieldError(email, 'Email address is required.');  valid = false; }
+  else if (!validateEmail(email.value)) { showFieldError(email, 'Please enter a valid email.'); valid = false; }
+  if (!address.value.trim())   { showFieldError(address, 'Property address is required.'); valid = false; }
+
+  if (!valid) return;
+
+  var payload = {
+    first_name:       firstName.value.trim(),
+    last_name:        lastName.value.trim(),
+    email:            email.value.trim(),
+    property_address: address.value.trim(),
+    property_type:    propType?.value || '',
+    asking_price:     price?.value.trim() || '',
+    details:          formEl.querySelector('.form-textarea')?.value.trim() || '',
+  };
+
+  setSubmitting(btn, true);
+  try {
+    var res = await fetch('/api/seller-inquiry/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      showSuccess(formEl, successEl);
+    } else {
+      var data = await res.json().catch(function () { return {}; });
+      showGenericError(btn, data.message || 'Submission failed. Please try again.');
+    }
+  } catch (err) {
+    showGenericError(btn, 'Network error. Please check your connection.');
+  } finally {
+    setSubmitting(btn, false);
+  }
+}
+
+// ── CSRF HELPER (Django) ─────────────────────────────────────────
+function getCookie(name) {
+  var value = '; ' + document.cookie;
+  var parts = value.split('; ' + name + '=');
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return '';
+}
+</script>
+
+</body>
+</html>
